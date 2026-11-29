@@ -49,10 +49,12 @@ public class GradesWindow extends JFrame {
         MyTextField subjectField = new MyTextField("Materia", baseTheme);
         MyTextField gradeField = new MyTextField("Nota", baseTheme);
         MyButton addButton = new MyButton("Agregar", baseTheme, 10);
+        MyButton deleteButton = new MyButton("Borrar", baseTheme, 10);
 
         formPanel.add(subjectField);
         formPanel.add(gradeField);
         formPanel.add(addButton);
+        formPanel.add(deleteButton);
 
         addButton.addActionListener((event) -> {
             String subject = subjectField.getText().trim();
@@ -74,6 +76,13 @@ public class GradesWindow extends JFrame {
             table.addRow(new Object[] { subject, grade });
             subjectField.setText("");
             gradeField.setText("");
+        });
+
+        deleteButton.addActionListener((event) -> {
+            if (table.removeSelectedRow()) {
+            } else {
+                JOptionPane.showMessageDialog(this, "Selecciona una fila para borrar.");
+            }
         });
 
         setVisible(true);
