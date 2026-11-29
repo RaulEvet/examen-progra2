@@ -14,9 +14,13 @@ public class MainNavigator {
     }
 
     public void setAction(String actionRoute) {
-        if (actionRoute == "login") {
+        // Comparar Strings con == compara referencias (si son el mismo objeto en
+        // memoria), no su contenido. Solo funciona con literales por el string pool;
+        // un String creado en tiempo de ejecución (new String, concatenación, input)
+        // daría false aunque el texto sea igual. Para comparar texto se usa equals().
+        if ("login".equals(actionRoute)) {
             showLogin();
-        } else if (actionRoute == "grades") {
+        } else if ("grades".equals(actionRoute)) {
             showGrades();
         }
     }

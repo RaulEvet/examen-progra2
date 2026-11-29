@@ -70,6 +70,27 @@ public class MyTable extends JTable {
         model.addRow(row);
     }
 
+    public boolean removeSelectedRow() {
+        int selected = getSelectedRow();
+        if (selected == -1) {
+            return false;
+        }
+        model.removeRow(selected);
+        return true;
+    }
+
+    public double getAverage() {
+        int rows = model.getRowCount();
+        if (rows == 0) {
+            return 0;
+        }
+        double sum = 0;
+        for (int i = 0; i < rows; i++) {
+            sum += ((Number) model.getValueAt(i, 1)).doubleValue();
+        }
+        return sum / rows;
+    }
+
     public JScrollPane inScrollPane() {
         JScrollPane scrollPane = new JScrollPane(this);
         Color border = theme.buttonBorderColor();
