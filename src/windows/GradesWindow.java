@@ -85,10 +85,12 @@ public class GradesWindow extends JFrame {
             table.addRow(new Object[] { subject, grade });
             subjectField.setText("");
             gradeField.setText("");
+            showAverage(table, averageLabel);
         });
 
         deleteButton.addActionListener((event) -> {
             if (table.removeSelectedRow()) {
+                showAverage(table, averageLabel);
             } else {
                 JOptionPane.showMessageDialog(this, "Selecciona una fila para borrar.");
             }
