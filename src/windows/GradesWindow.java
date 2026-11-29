@@ -2,11 +2,13 @@ package windows;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
+import java.awt.Font;
 
 import javax.swing.BorderFactory;
 import java.awt.GridLayout;
 
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JScrollPane;
 
@@ -50,11 +52,15 @@ public class GradesWindow extends JFrame {
         MyTextField gradeField = new MyTextField("Nota", baseTheme);
         MyButton addButton = new MyButton("Agregar", baseTheme, 10);
         MyButton deleteButton = new MyButton("Borrar", baseTheme, 10);
+        MyButton averageButton = new MyButton("Promedio", baseTheme, 10);
+        JLabel averageLabel = new JLabel("Promedio:");
 
         formPanel.add(subjectField);
         formPanel.add(gradeField);
         formPanel.add(addButton);
         formPanel.add(deleteButton);
+        formPanel.add(averageButton);
+        formPanel.add(averageLabel);
 
         addButton.addActionListener((event) -> {
             String subject = subjectField.getText().trim();
@@ -85,6 +91,19 @@ public class GradesWindow extends JFrame {
             }
         });
 
+        averageButton.addActionListener((event) -> {
+            showAverage(table, averageLabel);
+            JOptionPane.showMessageDialog(this, averageLabel.getText());
+        });
+
         setVisible(true);
+    }
+
+    private void showAverage(MyTable table, JLabel label) {
+        if (table.getRowCount() == 0) {
+            label.setText("No hay notas");
+        } else {
+            label.setText(String.format("Promedio: %.2f", table.getAverage()));
+        }
     }
 }
