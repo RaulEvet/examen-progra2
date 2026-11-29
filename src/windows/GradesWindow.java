@@ -46,6 +46,7 @@ public class GradesWindow extends JFrame {
         panel.add(scrollPane, BorderLayout.CENTER);
 
         MyPanel formPanel = new MyPanel(baseTheme, 10, new GridLayout(2, 3, 10, 10));
+        formPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
         panel.add(formPanel, BorderLayout.SOUTH);
 
         MyTextField subjectField = new MyTextField("Materia", baseTheme);
@@ -54,6 +55,8 @@ public class GradesWindow extends JFrame {
         MyButton deleteButton = new MyButton("Borrar", baseTheme, 10);
         MyButton averageButton = new MyButton("Promedio", baseTheme, 10);
         JLabel averageLabel = new JLabel("Promedio:");
+        averageLabel.setForeground(baseTheme.textOverColor());
+        averageLabel.setFont(baseTheme.font(Font.BOLD, 14));
 
         formPanel.add(subjectField);
         formPanel.add(gradeField);
